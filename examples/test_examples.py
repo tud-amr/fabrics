@@ -76,6 +76,30 @@ def test_point_robot_urdf_passage_example():
     res = run_point_robot_urdf(10, render=False)
     assert isinstance(res, dict)
 
+@pytest.mark.parametrize(
+    "argv, expected_render",
+    [
+        (["point_robot_urdf_passage.py"], True),
+        (["point_robot_urdf_passage.py", "0"], False),
+        (["point_robot_urdf_passage.py", "1"], True),
+    ],
+)
+def test_point_robot_urdf_passage_cli_render_arg(monkeypatch, argv, expected_render):
+    import sys
+    import point_robot_urdf_passage
+
+    calls = []
+
+    def fake_run(n_steps=10000, render=True):
+        calls.append((n_steps, render))
+        return {}
+
+    monkeypatch.setattr(sys, "argv", argv)
+    monkeypatch.setattr(point_robot_urdf_passage, "run_point_robot_urdf", fake_run)
+    point_robot_urdf_passage.main()
+    assert calls == [(6000, expected_render)]
+    assert calls[0][1] is expected_render
+
 def test_tiago_example():
     from tiago_arm import run_tiago_example
     res = run_tiago_example(10, render=False)
