@@ -158,9 +158,11 @@ def run_point_robot_urdf(n_steps=10000, render=True):
     return {}
 
 
-if __name__ == "__main__":
+def main():
     import sys
-    res = run_point_robot_urdf(n_steps=6000, render=bool(int(sys.argv[1])))
+    render = bool(int(sys.argv[1])) if len(sys.argv) > 1 else True
+    return run_point_robot_urdf(n_steps=6000, render=render)
 
 
-
+if __name__ == "__main__":
+    res = main()
